@@ -1,0 +1,234 @@
+---
+title: "Shoreline Change on the Santa Barbara Coast"
+editor: visual
+---
+
+## Background
+
+Beaches are not fixed boundaries — the shoreline advances and retreats over years and decades in response to the balance between sediment supply and sediment loss. When more sand arrives than leaves, the shoreline **accretes** (moves seaward). When more sand leaves than arrives, it **erodes** (moves landward). Understanding the rate and direction of shoreline change matters for coastal management, property protection, and predicting the effects of sea-level rise.
+
+### How shoreline position is measured
+
+![](images/national shoreline change story map 2.png){width="800"}
+
+Researchers measure the **cross-shore distance** from a fixed baseline (typically an inland reference line) to the high-water line in historical maps and aerial photographs. A positive distance means the shoreline is seaward of the baseline; a negative distance means it has retreated landward. By comparing distances across many years, we can estimate the **rate of change** in meters per year.
+
+The data you will analyze today come from the USGS National Assessment of Shoreline Change. Each **transect** is a shore-perpendicular line; its distance value records where the shoreline intersected that line at a given point in time, based on digitized historical maps (going back to 1869!) and modern lidar surveys.
+
+Check out [this story map](https://storymaps.arcgis.com/stories/979bc47377b545d18b50325e0e45e9d1) to learn more. The *Calculating Change* section will be particularly helpful.
+
+### The Santa Barbara Littoral Cell
+
+The eight transects in this dataset span roughly 50 km of south-facing coastline in Santa Barbara County, from the Carpinteria area in the east to the Gaviota/El Capitan area in the west (approximately −119.55° to −120.00° longitude). This stretch of coast is part of the **Santa Barbara Littoral Cell** — a self-contained unit of sediment transport bounded by Point Conception to the northwest and the Ventura/Santa Clara River system to the southeast.
+
+Within the cell, **longshore drift** moves sand almost unidirectionally from west to east, driven by swells focusing through the Santa Barbara Channel. Sand enters the system primarily from rivers draining the Transverse Ranges and from coastal bluff erosion; it exits at harbors or is buried offshore. The Mediterranean climate of southern California concentrates most sediment delivery into episodic, storm-driven flood events, so shoreline change is inherently **pulsed** rather than steady — large floods deposit sediment deltas that decay slowly over subsequent years.
+
+### What controls geographic variation in shoreline change?
+
+Different beaches within the same littoral cell can behave very differently. Key controls include:
+
+-   **Proximity to rivers.** Beaches immediately downcoast of major river mouths receive episodic pulses of coarse sediment, driving accretion. Beaches far from river inputs may be sediment-starved.
+
+-   **Harbors and coastal structures.** Breakwaters trap longshore sediment on their updrift side, causing accretion there and **downdrift erosion** on the other side. Santa Barbara Harbor (completed in 1929) is a prominent example.
+
+-   **Bluff erosion and small coastal drainages.** Numerous small canyons (Dos Pueblos, Tecolote, Winchester, and others) supply sand to beaches between major rivers.
+
+-   **El Niño events.** Strong El Niño winters bring enlarged swell and elevated sea levels, causing short-term erosion that may persist for years.
+
+Today you will read the data, visualize shoreline history, and fit linear models to estimate the rate of change at each of eight beaches. You will then use the map provided in your handout to interpret the spatial pattern geographically.
+
+------------------------------------------------------------------------
+
+## Setup
+
+Load the tidyverse and read the shoreline data into a variable called `shores`.
+
+```{r}
+# Your code here
+```
+
+------------------------------------------------------------------------
+
+## Part 1: Explore the data
+
+Use `glimpse()` or `view()` at the console to examine `shores`.
+
+**Q1.** How many rows and columns does `shores` have?
+
+| Attribute | Value |
+|-----------|-------|
+| Rows      |       |
+| Columns   |       |
+
+**Q2.** Fill in the table describing each column.
+
+| Column           | What it records |
+|------------------|-----------------|
+| `transect_id`    |                 |
+| `shoreline_date` |                 |
+| `position_m`     |                 |
+| `lon`            |                 |
+| `lat`            |                 |
+
+**Q3.** How many distinct transects (beaches) are in the dataset? How many shoreline observations does each transect have? Use `group_by()` and `summarize()` to find out.
+
+```{r}
+# Your code here
+```
+
+*Answer:*
+
+**Q4.** The `shoreline_date` column is currently stored as a character string. Convert it to a proper date using `as_date()`, and overwrite `shores`. Store the year separately as a numeric column called `shoreline_year`. Convert `transect_id` to a factor so R recognizes it as a category, instead of a number.
+
+```{r}
+# Overwrite NULL with your code
+shores <- shores %>% 
+  mutate(
+    shoreline_date = NULL,
+    year = NULL,
+    transect_id = NULL
+  )
+```
+
+------------------------------------------------------------------------
+
+## Part 2: Visualize shoreline position over time
+
+### All beaches together
+
+Visualize the shoreline data by plotting `year` on the x-axis and `position` on the y-axis. Color the points and lines by `transect_id`.
+
+```{r}
+# Your code here
+```
+
+**Q5.** Describe the overall pattern across all beaches. Do most beaches appear to be accreting, eroding, or showing no clear trend? Are there any transects that stand out as unusually erosional or accretional?
+
+*Answer:*
+
+**Q6.** The observations are not evenly spaced in time — there are large gaps between some surveys. Why might this make it harder to estimate a long-term trend from the raw data?
+
+*Answer:*
+
+------------------------------------------------------------------------
+
+## Part 3: Linear model for one beach
+
+Before fitting all eight beaches, practice on a single transect. Filter `shores` to transect **7384** and call the result `shores_7384`.
+
+```{r}
+# Your code here
+```
+
+### Fit the model
+
+Fit a linear model predicting `position` from `year`. Store it as `lm_7384`.
+
+```{r}
+lm_7384 <- lm(NULL, data = NULL)
+summary(lm_7384)
+```
+
+**Q7.** What is the estimated slope (in meters per year) for transect 7384? Is it positive (accretion) or negative (erosion)?
+
+*Answer:*
+
+### Visualize the fit
+
+Plot the raw data for transect 7384 with a fitted regression line. Use `geom_abline()` to add the line. Get the intercept and slope by calling `coef()` on the model.
+
+```{r}
+
+```
+
+**Q8.** Does the linear model appear to be a good description of the data for this transect? Are there any time periods that deviate strongly from the trend?
+
+*Answer:*
+
+------------------------------------------------------------------------
+
+## Part 4: Linear models for all eight beaches
+
+Now repeat the same process for each of the remaining seven transects. For each one, filter the data, fit the linear model, and print the summary. Use the pattern from Part 3 — copy and paste the code and change the transect ID each time.
+
+::: callout-note
+You only need to extract the **slope** (the coefficient on `year`) from each model summary. You will record these values in the table in Part 5.
+:::
+
+**Transect 7511**
+
+```{r}
+# Your code here
+```
+
+**Transect 7593**
+
+```{r}
+# Your code here
+```
+
+**Transect 7753**
+
+```{r}
+# Your code here
+```
+
+**Transect 7838**
+
+```{r}
+# Your code here
+```
+
+**Transect 8020**
+
+```{r}
+# Your code here
+```
+
+**Transect 8140**
+
+```{r}
+# Your code here
+```
+
+**Transect 8277**
+
+```{r}
+# Your code here
+```
+
+------------------------------------------------------------------------
+
+## Part 5: Compare rates across beaches
+
+**Q9.** Fill in the table below with the slope estimate (meters/year) from each model. Round to two decimal places. A positive slope means the shoreline is advancing seaward (accretion); negative means it is retreating landward (erosion).
+
+| Transect ID | Longitude | Slope (m yr^-1^) | Direction |
+|-------------|-----------|------------------|-----------|
+| 7384        | −119.56   |                  |           |
+| 7511        | −119.62   |                  |           |
+| 7593        | −119.66   |                  |           |
+| 7753        | −119.74   |                  |           |
+| 7838        | −119.79   |                  |           |
+| 8020        | −119.88   |                  |           |
+| 8140        | −119.93   |                  |           |
+| 8277        | −120.00   |                  |           |
+
+**Q10.** Annotate the beaches on the map handout with their rate of change. What geographical pattern do you see in the rates of change?
+
+*Answer:*
+
+**Q11.** Come up with a hypothesis to explain the geographic pattern of shoreline rates of change. Use the information in the **Background** section to justify your hypothesis.
+
+*Answer:*
+
+------------------------------------------------------------------------
+
+## Submission
+
+You've completed this week's lab. Follow these instructions to submit to Gradescope.
+
+1.  **Render this Quarto document.** Verify that it renders without errors and that your figures and model summaries appear in the output HTML.
+2.  **Download socal_shorelines.qmd to your computer.**
+3.  **Navigate to the Gradescope assignment.** There's a link in the Canvas assignment.
+4.  **Click** [**Submit Assignment**]{.underline}**, then drag and drop your Quarto file** (or click to browse for it).
