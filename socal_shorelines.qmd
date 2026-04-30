@@ -9,7 +9,7 @@ Beaches are not fixed boundaries — the shoreline advances and retreats over ye
 
 ### How shoreline position is measured
 
-![](images/national shoreline change story map 2.png){width="800"}
+![](images/national%20shoreline%20change%20story%20map%202.png){width="800"}
 
 Researchers measure the **cross-shore distance** from a fixed baseline (typically an inland reference line) to the high-water line in historical maps and aerial photographs. A positive distance means the shoreline is seaward of the baseline; a negative distance means it has retreated landward. By comparing distances across many years, we can estimate the **rate of change** in meters per year.
 
