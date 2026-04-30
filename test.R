@@ -77,10 +77,11 @@ ggplot(sbc_sample) +
 sbc_sample_transects <- sbc_transects |>
   filter(TransectID %in% sbc_sample$TransectID)
 
-sbc_tbl <- as_tibble(sbc_sample) |>
-  select(TransectID, ShorelineI, Distance) |>
+sbc_tbl <- as_tibble(sbc_sample, geom = "XY") |>
+  select(TransectID, ShorelineI, Distance, lon = x, lat = y) |>
   mutate(ShorelineI = mdy(ShorelineI),
          TransectID = factor(TransectID))
+write_csv(sbc_tbl, "data/socal_shorelines.csv")
 ggplot(sbc_tbl, aes(ShorelineI, Distance)) +
   geom_point() +
   geom_smooth(method = "lm", se = FALSE) +
@@ -106,4 +107,7 @@ ggplot(sbc_sample_transects) +
   scale_y_continuous(expand = expansion(mult = 0.6)) +
   scale_color_gradient2() +
   theme_classic()
+
+
+
 
